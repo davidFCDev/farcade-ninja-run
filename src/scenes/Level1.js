@@ -203,13 +203,13 @@ class Level1 extends Phaser.Scene {
     sprite_44.play("banana");
 
     // sprite_45
-    const sprite_45 = this.add.sprite(
+    this.sprite_45 = this.add.sprite(
       3120,
       208,
       "Checkpoint (Flag Out) (64x64)",
       0
     );
-    sprite_45.play("noflag_end");
+    // No reproducir animación aún, se mantiene en frame 0
 
     this.level1 = level1;
     this.level = level;
@@ -227,74 +227,104 @@ class Level1 extends Phaser.Scene {
   // Write your code here
 
   create() {
-    console.log("=== STARTING CREATE METHOD ===");
+    // Crear animaciones del player solo si no existen
+    if (!this.anims.exists("player_run")) {
+      this.anims.create({
+        key: "player_run",
+        frames: this.anims.generateFrameNumbers("Run (32x32)", {
+          start: 0,
+          end: 11,
+        }),
+        frameRate: 10,
+        repeat: -1,
+      });
+    }
 
-    // Crear animaciones del player
-    this.anims.create({
-      key: "player_run",
-      frames: this.anims.generateFrameNumbers("Run (32x32)", {
-        start: 0,
-        end: 11,
-      }),
-      frameRate: 10,
-      repeat: -1,
-    });
-
-    this.anims.create({
-      key: "player_idle",
-      frames: this.anims.generateFrameNumbers("Idle (32x32)", {
-        start: 0,
-        end: 10,
-      }),
-      frameRate: 8,
-      repeat: -1,
-    });
+    if (!this.anims.exists("player_idle")) {
+      this.anims.create({
+        key: "player_idle",
+        frames: this.anims.generateFrameNumbers("Idle (32x32)", {
+          start: 0,
+          end: 10,
+        }),
+        frameRate: 8,
+        repeat: -1,
+      });
+    }
 
     // Crear animación de hit
-    this.anims.create({
-      key: "player_hit",
-      frames: this.anims.generateFrameNumbers("Hit (32x32)", {
-        start: 0,
-        end: 6,
-      }),
-      frameRate: 10,
-      repeat: 0, // Solo una vez
-    });
+    if (!this.anims.exists("player_hit")) {
+      this.anims.create({
+        key: "player_hit",
+        frames: this.anims.generateFrameNumbers("Hit (32x32)", {
+          start: 0,
+          end: 6,
+        }),
+        frameRate: 10,
+        repeat: 0, // Solo una vez
+      });
+    }
 
     // Verificar si la textura de salto existe y crear animación
-    console.log("Jump animation creation disabled for debugging");
-
     // No necesitamos crear animación para el salto, solo usaremos el frame estático
 
     // Crear animación de las bananas
-    this.anims.create({
-      key: "banana",
-      frames: this.anims.generateFrameNumbers("Bananas", { start: 0, end: 16 }),
-      frameRate: 12,
-      repeat: -1,
-    });
+    if (!this.anims.exists("banana")) {
+      this.anims.create({
+        key: "banana",
+        frames: this.anims.generateFrameNumbers("Bananas", {
+          start: 0,
+          end: 16,
+        }),
+        frameRate: 12,
+        repeat: -1,
+      });
+    }
 
     // Crear animación de las fresas
-    this.anims.create({
-      key: "strawberry",
-      frames: this.anims.generateFrameNumbers("Strawberry", {
-        start: 0,
-        end: 16,
-      }),
-      frameRate: 12,
-      repeat: -1,
-    });
+    if (!this.anims.exists("strawberry")) {
+      this.anims.create({
+        key: "strawberry",
+        frames: this.anims.generateFrameNumbers("Strawberry", {
+          start: 0,
+          end: 16,
+        }),
+        frameRate: 12,
+        repeat: -1,
+      });
+    }
 
     // Crear animación del checkpoint
-    this.anims.create({
-      key: "noflag_end",
-      frames: this.anims.generateFrameNumbers("Checkpoint (Flag Out) (64x64)", {
-        start: 0,
-        end: 25,
-      }),
-      frameRate: 15,
-      repeat: -1,
-    });
+    if (!this.anims.exists("noflag_end")) {
+      this.anims.create({
+        key: "noflag_end",
+        frames: this.anims.generateFrameNumbers(
+          "Checkpoint (Flag Out) (64x64)",
+          {
+            start: 0,
+            end: 25,
+          }
+        ),
+        frameRate: 15,
+        repeat: -1,
+      });
+    }
+
+    // Crear animación de checkpoint con bandera
+    if (!this.anims.exists("flag_end")) {
+      this.anims.create({
+        key: "flag_end",
+        frames: this.anims.generateFrameNumbers(
+          "Checkpoint (Flag Idle)(64x64)",
+          {
+            start: 0,
+            end: 9,
+          }
+        ),
+        frameRate: 8,
+        repeat: -1,
+      });
+    }
 
     this.editorCreate();
 
@@ -306,12 +336,28 @@ class Level1 extends Phaser.Scene {
     this.jumpDuration = 500; // Duración del salto en ms
     this.score = 0; // Sistema de puntuación
     this.isHit = false; // Control de estado de golpe
+    this.levelCompleted = false; // Control de nivel completado
+    this.checkpointActivated = false; // Control de checkpoint activado
+
+    // Sistema de vidas
+    this.lives = 3; // Número de vidas
+    this.maxLives = 3; // Máximo de vidas
+    this.hearts = []; // Array para los sprites de corazones
 
     // Obtener referencia al jugador desde editorCreate
     this.player = this.sprite_1;
 
+    // Obtener referencia al checkpoint desde editorCreate
+    this.checkpoint = this.sprite_45;
+
+    // Verificar que las referencias estén correctas
+    console.log("Player reference:", this.player);
+    console.log("Checkpoint reference:", this.checkpoint);
+    if (this.checkpoint) {
+      console.log("Checkpoint position:", this.checkpoint.x, this.checkpoint.y);
+    }
+
     // La capa de superficies ya está guardada desde editorCreate
-    console.log("Superficies layer:", this.superficiesLayer);
 
     // Verificar que el jugador existe
     if (!this.player) {
@@ -319,44 +365,26 @@ class Level1 extends Phaser.Scene {
       return;
     }
 
-    console.log("Player sprite:", this.player); // Debug log
+    // Crear botón de inicio para desbloquear audio
+    this.createStartButton();
 
     // Debug: Verificar qué sonidos están disponibles
     console.log("Available audio keys:", this.cache.audio.keys);
     console.log("Coin sound exists:", this.cache.audio.exists("coin"));
     console.log("Jump sound exists:", this.cache.audio.exists("jump"));
+    console.log("Hurt sound exists:", this.cache.audio.exists("hurt"));
+    console.log(
+      "Background music exists:",
+      this.cache.audio.exists("backgroundMusic")
+    );
 
-    // Debug: Verificar tiles con propiedades en el tilemap
-    if (this.superficiesLayer) {
-      let spikeCount = 0;
-      let collisionCount = 0;
+    // Debug: Verificar si el audio está habilitado
+    console.log("Sound manager locked:", this.sound.locked);
+    console.log("Sound manager mute:", this.sound.mute);
 
-      for (let y = 0; y < this.superficiesLayer.layer.height; y++) {
-        for (let x = 0; x < this.superficiesLayer.layer.width; x++) {
-          const tile = this.superficiesLayer.getTileAt(x, y);
-          if (tile && tile.properties) {
-            if (tile.properties.dead) {
-              spikeCount++;
-              console.log(
-                "SPIKE TILE found at:",
-                x,
-                y,
-                "Properties:",
-                tile.properties
-              );
-            }
-            if (tile.properties.collision) {
-              collisionCount++;
-            }
-          }
-        }
-      }
-      console.log(
-        "Tilemap analysis - Spikes:",
-        spikeCount,
-        "Collision tiles:",
-        collisionCount
-      );
+    // Intentar desbloquear el audio
+    if (this.sound.locked) {
+      console.log("Audio is locked, will unlock on first user interaction");
     }
 
     // Configurar física para el jugador
@@ -377,6 +405,12 @@ class Level1 extends Phaser.Scene {
 
     // Control táctil para móviles - usar arrow function para mantener el contexto
     this.input.on("pointerdown", () => {
+      // Asegurar que el audio esté desbloqueado en la primera interacción
+      if (this.sound.locked) {
+        console.log("Unlocking audio on first interaction");
+        this.sound.unlock();
+      }
+
       this.jump();
     });
 
@@ -394,8 +428,8 @@ class Level1 extends Phaser.Scene {
       );
     }
 
-    // Iniciar cuenta atrás
-    this.startCountdown();
+    // La cuenta atrás se iniciará cuando el usuario presione el botón START
+    // this.startCountdown();
   }
 
   startCountdown() {
@@ -442,7 +476,8 @@ class Level1 extends Phaser.Scene {
     this.cameras.main.startFollow(this.player, true, 0.08, 0.08);
     this.cameras.main.setFollowOffset(0, 0);
 
-    console.log("Game started! Player velocity:", this.gameSpeed);
+    // El audio se probará después de la interacción del usuario
+    // this.testAudio();
 
     // Mantener velocidad horizontal constante
     this.physics.world.on("worldstep", () => {
@@ -452,6 +487,27 @@ class Level1 extends Phaser.Scene {
 
         // Verificar colisiones
         this.checkCollisions();
+      }
+    });
+  }
+
+  testAudio() {
+    console.log("=== TESTING AUDIO ===");
+    console.log("Sound manager state:");
+    console.log("- Locked:", this.sound.locked);
+    console.log("- Muted:", this.sound.mute);
+    console.log("- Volume:", this.sound.volume);
+
+    // Intentar reproducir un sonido de prueba después de un pequeño delay
+    this.time.delayedCall(500, () => {
+      if (this.cache.audio.exists("jump")) {
+        console.log("Attempting to play test jump sound...");
+        try {
+          const testSound = this.sound.play("jump", { volume: 0.1 });
+          console.log("Test sound result:", testSound);
+        } catch (error) {
+          console.error("Test sound error:", error);
+        }
       }
     });
   }
@@ -468,18 +524,12 @@ class Level1 extends Phaser.Scene {
         this.player,
         this.superficiesLayer,
         (player, tile) => {
-          console.log("Physical collision with tile!");
-          console.log("Tile properties:", tile.properties);
-
           // Verificar si es un spike (dead=true)
           if (tile.properties && tile.properties.dead) {
-            console.log("SPIKE HIT! Player hit via physics collision");
             this.playerHit();
           }
         }
       );
-
-      console.log("Physical collisions configured with tilemap");
     } else {
       console.error("Superficies layer not found for collision setup");
     }
@@ -512,10 +562,8 @@ class Level1 extends Phaser.Scene {
     // Crear texto de puntuación fuera del canvas como elemento DOM
     this.createScoreDOM();
 
-    console.log(
-      "Fruit collection system setup complete. Fruits found:",
-      this.fruits.children.size
-    );
+    // Crear sistema de vidas con corazones
+    this.createHeartsUI();
   }
 
   createScoreDOM() {
@@ -541,8 +589,6 @@ class Level1 extends Phaser.Scene {
 
     // Añadir al DOM
     document.body.appendChild(this.scoreElement);
-
-    console.log("Score DOM element created outside canvas");
   }
 
   updateScoreDOM() {
@@ -558,11 +604,72 @@ class Level1 extends Phaser.Scene {
     }
   }
 
+  createHeartsUI() {
+    // Crear contenedor para los corazones
+    this.heartsContainer = document.createElement("div");
+    this.heartsContainer.id = "hearts-container";
+    this.heartsContainer.style.cssText = `
+      position: fixed;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 5px;
+      z-index: 1000;
+      pointer-events: none;
+    `;
+
+    // Crear los 3 corazones
+    for (let i = 0; i < this.maxLives; i++) {
+      const heart = document.createElement("div");
+      heart.style.cssText = `
+        width: 32px;
+        height: 32px;
+        background-image: url('assets/Other/Pixel Heart Sprite Sheet 16x16.png');
+        background-size: 96px 32px;
+        background-position: 0px 0px;
+        image-rendering: pixelated;
+        background-repeat: no-repeat;
+      `;
+      this.heartsContainer.appendChild(heart);
+      this.hearts.push(heart);
+    }
+
+    document.body.appendChild(this.heartsContainer);
+  }
+
+  updateHeartsUI() {
+    for (let i = 0; i < this.maxLives; i++) {
+      const heart = this.hearts[i];
+      if (i < this.lives) {
+        // Corazón lleno (frame 0) - primer corazón de 16x16
+        heart.style.backgroundPosition = "0px 0px";
+      } else {
+        // Corazón vacío (frame 2) - tercer corazón de 16x16
+        heart.style.backgroundPosition = "-64px 0px";
+      }
+    }
+  }
+
+  destroyHeartsUI() {
+    if (this.heartsContainer && this.heartsContainer.parentNode) {
+      this.heartsContainer.parentNode.removeChild(this.heartsContainer);
+      this.heartsContainer = null;
+      this.hearts = [];
+    }
+  }
+
   collectFruit(fruit) {
     // Reproducir sonido de coin si existe
     try {
+      // Intentar desbloquear audio si es necesario
+      if (this.sound.locked) {
+        this.sound.unlock();
+      }
+
       if (this.cache.audio.exists("coin")) {
-        this.sound.play("coin", { volume: 0.7 });
+        const coinSound = this.sound.play("coin", { volume: 0.02 });
+        console.log("Coin sound played:", coinSound);
       } else {
         console.warn("Coin sound not found in cache");
       }
@@ -585,8 +692,6 @@ class Level1 extends Phaser.Scene {
         fruit.destroy();
       },
     });
-
-    console.log("Fruit collected! Score:", this.score);
   }
 
   jump() {
@@ -598,12 +703,29 @@ class Level1 extends Phaser.Scene {
       return;
     }
 
-    console.log("Jumping - Player exists, OnGround:", this.onGround);
-
     // Reproducir sonido de salto si existe
     try {
+      // Intentar desbloquear audio si es necesario
+      if (this.sound.locked) {
+        console.log("Unlocking audio for jump sound");
+        this.sound.unlock();
+      }
+
+      console.log(
+        "Audio state - Locked:",
+        this.sound.locked,
+        "Muted:",
+        this.sound.mute
+      );
+
       if (this.cache.audio.exists("jump")) {
-        this.sound.play("jump", { volume: 0.5 });
+        console.log("Jump sound cache verified. Attempting to play...");
+        const jumpSound = this.sound.play("jump", { volume: 0.2 });
+        console.log("Jump sound played:", jumpSound);
+        console.log(
+          "Jump sound state:",
+          jumpSound ? jumpSound.isPlaying : "sound object null"
+        );
       } else {
         console.warn("Jump sound not found in cache");
       }
@@ -648,8 +770,6 @@ class Level1 extends Phaser.Scene {
             this.player.play("player_run");
           }
         });
-
-        console.log("Jump completed. Now on ground:", this.onGround);
       },
     });
   }
@@ -692,13 +812,6 @@ class Level1 extends Phaser.Scene {
             tile.properties.dead &&
             Phaser.Geom.Rectangle.Overlaps(tileBounds, playerBounds)
           ) {
-            console.log(
-              "SPIKE COLLISION DETECTED! Player position:",
-              this.player.x,
-              this.player.y
-            );
-            console.log("Tile position:", tile.x * 16, tile.y * 16);
-            console.log("Tile properties:", tile.properties);
             this.playerHit();
             return; // Salir inmediatamente para evitar múltiples detecciones
           }
@@ -708,7 +821,7 @@ class Level1 extends Phaser.Scene {
             tile.properties.collision &&
             Phaser.Geom.Rectangle.Overlaps(tileBounds, playerBounds)
           ) {
-            console.log("Collision detected with solid tile at:", x, y);
+            // Collision detected
           }
         }
       }
@@ -719,9 +832,11 @@ class Level1 extends Phaser.Scene {
     // Evitar múltiples hits
     if (!this.gameRunning || this.isHit) return;
 
-    console.log("Player hit by spike!");
     this.isHit = true;
     this.gameRunning = false;
+
+    // Reproducir sonido de hurt
+    this.playHurtSound();
 
     // Detener el movimiento del jugador
     this.player.body.setVelocity(0, 0);
@@ -732,14 +847,69 @@ class Level1 extends Phaser.Scene {
     // Detener tweens activos
     this.tweens.killAll();
 
-    // Esperar 1 segundo y reiniciar
+    // Perder una vida
+    this.lives--;
+    this.updateHeartsUI();
+
+    console.log(`Player hit! Lives remaining: ${this.lives}`);
+
+    // Esperar 1 segundo y decidir qué hacer
     this.time.delayedCall(1000, () => {
-      this.destroyScoreDOM();
-      this.scene.restart();
+      if (this.lives <= 0) {
+        // Game Over
+        this.gameOver();
+      } else {
+        // Reiniciar nivel pero manteniendo vidas
+        this.restartLevel();
+      }
     });
   }
 
+  restartLevel() {
+    console.log("Restarting level with remaining lives:", this.lives);
+
+    // NO limpiar UI ni reiniciar escena, solo resetear jugador
+    this.respawnPlayer();
+  }
+
+  respawnPlayer() {
+    console.log("Respawning player...");
+
+    // Resetear estado del jugador
+    this.isHit = false;
+    this.gameRunning = true;
+
+    // Mover jugador a posición inicial
+    this.player.setPosition(192, 224);
+    this.player.body.setVelocity(0, 0);
+
+    // IMPORTANTE: Resetear completamente la orientación y rotación
+    this.onGround = true;
+    this.player.setFlipY(false); // No voltear verticalmente
+    this.player.setFlipX(false); // No voltear horizontalmente
+    this.player.setRotation(0); // Sin rotación
+    this.player.setScale(1, 1); // Escala normal
+
+    // Resetear gravedad al estado inicial (hacia abajo)
+    this.player.body.setGravityY(800);
+
+    // Detener cualquier tween de salto activo
+    this.tweens.killTweensOf(this.player);
+
+    // Detener cualquier animación anterior y iniciar animación de correr
+    this.player.stop();
+    this.player.play("player_run");
+
+    // Resetear cámara para seguir al jugador
+    this.cameras.main.startFollow(this.player, true, 0.1, 0.1);
+
+    console.log(
+      "Player respawned successfully at ground level with normal posture"
+    );
+  }
+
   gameOver() {
+    console.log("GAME OVER - No lives remaining");
     this.gameRunning = false;
     this.player.body.setVelocity(0, 0);
 
@@ -747,19 +917,17 @@ class Level1 extends Phaser.Scene {
     this.player.stop();
     this.tweens.killAll();
 
-    console.log("Game Over!");
-
-    // Mostrar texto de Game Over
+    // Mostrar mensaje de Game Over
     this.add
       .text(
         this.cameras.main.centerX,
         this.cameras.main.centerY,
         "GAME OVER\nPresiona SPACE para reiniciar",
         {
-          fontFamily: "Pixelify Sans",
           fontSize: "32px",
           fill: "#ff0000",
-          stroke: "#000",
+          fontFamily: "Pixelify Sans",
+          stroke: "#000000",
           strokeThickness: 4,
           align: "center",
         }
@@ -767,14 +935,28 @@ class Level1 extends Phaser.Scene {
       .setOrigin(0.5)
       .setScrollFactor(0);
 
-    // Permitir reiniciar con espacio
-    this.input.keyboard.once("keydown-SPACE", () => {
+    // Reiniciar completamente después de 3 segundos (esto sí reinicia todo)
+    this.time.delayedCall(3000, () => {
+      // Resetear vidas al máximo para el próximo juego
+      this.lives = this.maxLives;
       this.destroyScoreDOM();
+      this.destroyHeartsUI();
       this.scene.restart();
     });
   }
 
   update() {
+    // Si el botón de start está visible, permitir activarlo con ESPACIO
+    if (this.startButtonVisible) {
+      if (Phaser.Input.Keyboard.JustDown(this.spaceKey)) {
+        this.startButtonClicked();
+      }
+      return;
+    }
+
+    // Verificar si se ha alcanzado el checkpoint (antes de verificar gameRunning)
+    this.checkLevelCompletion();
+
     if (!this.gameRunning) {
       // No hay tecla R definida en este método, solo SPACE para reiniciar
       return;
@@ -782,6 +964,12 @@ class Level1 extends Phaser.Scene {
 
     // Verificar input de salto
     if (Phaser.Input.Keyboard.JustDown(this.spaceKey)) {
+      // Asegurar que el audio esté desbloqueado
+      if (this.sound.locked) {
+        console.log("Unlocking audio on keyboard input");
+        this.sound.unlock();
+      }
+
       this.jump();
     }
 
@@ -794,9 +982,249 @@ class Level1 extends Phaser.Scene {
     }
   }
 
+  createStartButton() {
+    // Pausar el juego hasta que se presione start
+    this.physics.pause();
+    this.startButtonVisible = true;
+
+    // Crear botón de start simple
+    this.startButton = this.add.text(
+      this.cameras.main.centerX,
+      this.cameras.main.centerY,
+      "START",
+      {
+        fontSize: "48px",
+        fill: "#ffffff",
+        fontFamily: "Arial",
+        backgroundColor: "#000000",
+        padding: { x: 20, y: 10 },
+      }
+    );
+    this.startButton.setOrigin(0.5);
+    this.startButton.setScrollFactor(0);
+    this.startButton.setInteractive({ useHandCursor: true });
+
+    // Evento de clic en el botón
+    this.startButton.on("pointerdown", () => {
+      this.startButtonClicked();
+    });
+  }
+
+  startButtonClicked() {
+    if (!this.startButtonVisible) return;
+
+    this.startButtonVisible = false;
+
+    // Desbloquear audio con la interacción del usuario
+    if (this.sound.locked) {
+      this.sound.unlock();
+      console.log("Audio unlocked by user interaction");
+    }
+
+    // Iniciar música de fondo
+    this.startBackgroundMusic();
+
+    // Eliminar botón
+    if (this.startButton) this.startButton.destroy();
+
+    // Reanudar la física
+    this.physics.resume();
+
+    // Iniciar la cuenta regresiva
+    this.startCountdown();
+  }
+
+  startBackgroundMusic() {
+    try {
+      // Verificar si la música ya está sonando para evitar duplicados
+      if (this.backgroundMusic && this.backgroundMusic.isPlaying) {
+        console.log("Background music already playing, skipping...");
+        return;
+      }
+
+      if (this.cache.audio.exists("backgroundMusic")) {
+        console.log("Starting background music...");
+
+        // Solo detener si existe y está sonando
+        if (this.backgroundMusic && this.backgroundMusic.isPlaying) {
+          this.backgroundMusic.stop();
+        }
+
+        // Iniciar nueva música de fondo en loop con volumen suave
+        this.backgroundMusic = this.sound.play("backgroundMusic", {
+          volume: 0.25,
+          loop: true,
+        });
+
+        console.log("Background music started:", this.backgroundMusic);
+      } else {
+        console.warn("Background music not found in cache");
+      }
+    } catch (error) {
+      console.error("Error playing background music:", error);
+    }
+  }
+
+  playHurtSound() {
+    try {
+      // Intentar desbloquear audio si es necesario
+      if (this.sound.locked) {
+        this.sound.unlock();
+      }
+
+      if (this.cache.audio.exists("hurt")) {
+        const hurtSound = this.sound.play("hurt", { volume: 0.3 });
+        console.log("Hurt sound played:", hurtSound);
+      } else {
+        console.warn("Hurt sound not found in cache");
+      }
+    } catch (error) {
+      console.error("Error playing hurt sound:", error);
+    }
+  }
+
+  checkLevelCompletion() {
+    if (this.levelCompleted || !this.player || !this.checkpoint) return;
+
+    // Verificar si el jugador ha llegado a la altura del checkpoint
+    const playerX = this.player.x;
+    const checkpointX = this.checkpoint.x;
+
+    // Debug: mostrar posiciones
+    if (playerX > 3000) {
+      // Solo cuando esté cerca
+      console.log(`Player X: ${playerX}, Checkpoint X: ${checkpointX}`);
+    }
+
+    // Si el jugador alcanza el checkpoint (activar animación)
+    if (playerX >= checkpointX && !this.checkpointActivated) {
+      console.log("CHECKPOINT REACHED!");
+      this.activateCheckpoint();
+    }
+
+    // Si el jugador ha pasado un poco más allá, detenerlo (distancia intermedia)
+    if (
+      playerX >= checkpointX + 25 &&
+      this.checkpointActivated &&
+      !this.levelCompleted
+    ) {
+      this.stopPlayer();
+    }
+  }
+
+  activateCheckpoint() {
+    if (this.checkpointActivated) return;
+
+    this.checkpointActivated = true;
+    console.log("Checkpoint activated!");
+
+    // Solo activar la animación del checkpoint, no detener el jugador aún
+    this.checkpoint.stop();
+    this.checkpoint.play("noflag_end");
+    console.log("Checkpoint animation 'noflag_end' started");
+
+    // Cuando termine la animación noflag_end, cambiar a flag_end de forma indefinida
+    this.checkpoint.once("animationcomplete-noflag_end", () => {
+      console.log("noflag_end animation completed, starting flag_end loop");
+      this.checkpoint.play("flag_end", true); // true para loop infinito
+    });
+  }
+
+  stopPlayer() {
+    console.log("Stopping player - gameRunning:", this.gameRunning);
+    this.gameRunning = false;
+    console.log("gameRunning set to:", this.gameRunning);
+
+    this.player.body.setVelocity(0, 0);
+    this.player.play("player_idle");
+    console.log("Player velocity set to 0 and idle animation started");
+
+    this.completeLevel();
+  }
+
+  completeLevel() {
+    if (this.levelCompleted) return;
+
+    this.levelCompleted = true;
+    console.log("Level completed!");
+
+    // Mostrar pantalla de "Next Level" inmediatamente
+    this.showNextLevelScreen();
+  }
+
+  showNextLevelScreen() {
+    // Detener música de fondo
+    if (this.backgroundMusic && this.backgroundMusic.isPlaying) {
+      this.backgroundMusic.stop();
+    }
+
+    // Crear overlay oscuro
+    this.nextLevelOverlay = this.add.rectangle(
+      this.cameras.main.centerX,
+      this.cameras.main.centerY,
+      this.cameras.main.width,
+      this.cameras.main.height,
+      0x000000,
+      0.8
+    );
+    this.nextLevelOverlay.setScrollFactor(0);
+
+    // Crear texto de "Level Complete"
+    this.levelCompleteText = this.add.text(
+      this.cameras.main.centerX,
+      this.cameras.main.centerY - 50,
+      "LEVEL COMPLETE!",
+      {
+        fontSize: "48px",
+        fill: "#00ff00",
+        fontFamily: "Arial Black",
+        stroke: "#000000",
+        strokeThickness: 4,
+        align: "center",
+      }
+    );
+    this.levelCompleteText.setOrigin(0.5);
+    this.levelCompleteText.setScrollFactor(0);
+
+    // Crear botón de "Next Level"
+    this.nextLevelButton = this.add.text(
+      this.cameras.main.centerX,
+      this.cameras.main.centerY + 50,
+      "NEXT LEVEL",
+      {
+        fontSize: "32px",
+        fill: "#ffffff",
+        fontFamily: "Arial",
+        backgroundColor: "#0066cc",
+        padding: { x: 20, y: 10 },
+      }
+    );
+    this.nextLevelButton.setOrigin(0.5);
+    this.nextLevelButton.setScrollFactor(0);
+    this.nextLevelButton.setInteractive({ useHandCursor: true });
+
+    // Evento de clic (por ahora solo reinicia el nivel)
+    this.nextLevelButton.on("pointerdown", () => {
+      this.goToNextLevel();
+    });
+  }
+
+  goToNextLevel() {
+    // Por ahora reinicia el nivel actual
+    // En el futuro aquí se cargaría el siguiente nivel
+    console.log("Going to next level...");
+    this.scene.restart();
+  }
+
   destroy() {
-    // Limpiar elemento DOM del score al destruir la escena
+    // Detener música de fondo
+    if (this.backgroundMusic && this.backgroundMusic.isPlaying) {
+      this.backgroundMusic.stop();
+    }
+
+    // Limpiar elementos DOM al destruir la escena
     this.destroyScoreDOM();
+    this.destroyHeartsUI();
     super.destroy && super.destroy();
   }
 

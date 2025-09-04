@@ -43,6 +43,15 @@ export class AssetPackLoader {
         case "tilemapTiledJSON":
           scene.load.tilemapTiledJSON(file.key, file.url);
           break;
+        case "audio":
+          // Manejar tanto URLs simples como arrays de URLs
+          const audioUrl = Array.isArray(file.url) ? file.url : [file.url];
+          scene.load.audio(file.key, audioUrl);
+          break;
+        case "animation":
+          // Las animaciones se cargarán después de que se carguen las texturas
+          console.log(`Animation asset registered: ${file.key}`);
+          break;
         default:
           console.warn(`Unknown asset type: ${file.type}`);
       }

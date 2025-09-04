@@ -1,254 +1,281 @@
 {
-    "section1": {
-        "files": [
-            {
-                "url": "assets/animations.json",
-                "type": "animation",
-                "key": "animations"
-            },
-            {
-                "url": "assets/Main Characters/Appearing (96x96).png",
-                "frameConfig": {
-                    "frameWidth": 96,
-                    "frameHeight": 96,
-                    "startFrame": 0,
-                    "endFrame": -1,
-                    "spacing": 0,
-                    "margin": 0
-                },
-                "type": "spritesheet",
-                "key": "Appearing (96x96)"
-            },
-            {
-                "url": "assets/Items/Fruits/Bananas.png",
-                "frameConfig": {
-                    "frameWidth": 32,
-                    "frameHeight": 32,
-                    "startFrame": 0,
-                    "endFrame": -1,
-                    "spacing": 0,
-                    "margin": 0
-                },
-                "type": "spritesheet",
-                "key": "Bananas"
-            },
-            {
-                "url": "assets/Background/Blue.png",
-                "type": "image",
-                "key": "Blue"
-            },
-            {
-                "url": "assets/Background/Brown.png",
-                "type": "image",
-                "key": "Brown"
-            },
-            {
-                "url": "assets/Items/Checkpoints/Checkpoint/Checkpoint (Flag Idle)(64x64).png",
-                "frameConfig": {
-                    "frameWidth": 64,
-                    "frameHeight": 64,
-                    "startFrame": 0,
-                    "endFrame": -1,
-                    "spacing": 0,
-                    "margin": 0
-                },
-                "type": "spritesheet",
-                "key": "Checkpoint (Flag Idle)(64x64)"
-            },
-            {
-                "url": "assets/Items/Checkpoints/Checkpoint/Checkpoint (Flag Out) (64x64).png",
-                "frameConfig": {
-                    "frameWidth": 64,
-                    "frameHeight": 64,
-                    "startFrame": 0,
-                    "endFrame": -1,
-                    "spacing": 0,
-                    "margin": 0
-                },
-                "type": "spritesheet",
-                "key": "Checkpoint (Flag Out) (64x64)"
-            },
-            {
-                "url": [
-                    "assets/sounds/coin.wav"
-                ],
-                "type": "audio",
-                "key": "coin"
-            },
-            {
-                "url": "assets/Items/Fruits/Collected.png",
-                "frameConfig": {
-                    "frameWidth": 32,
-                    "frameHeight": 32,
-                    "startFrame": 0,
-                    "endFrame": -1,
-                    "spacing": 0,
-                    "margin": 0
-                },
-                "type": "spritesheet",
-                "key": "Collected"
-            },
-            {
-                "url": "assets/Main Characters/Desappearing (96x96).png",
-                "frameConfig": {
-                    "frameWidth": 96,
-                    "frameHeight": 96,
-                    "startFrame": 0,
-                    "endFrame": -1,
-                    "spacing": 0,
-                    "margin": 0
-                },
-                "type": "spritesheet",
-                "key": "Desappearing (96x96)"
-            },
-            {
-                "url": "assets/Main Characters/Ninja Frog/Double Jump (32x32).png",
-                "frameConfig": {
-                    "frameWidth": 32,
-                    "frameHeight": 32,
-                    "startFrame": 0,
-                    "endFrame": -1,
-                    "spacing": 0,
-                    "margin": 0
-                },
-                "type": "spritesheet",
-                "key": "Double Jump (32x32)"
-            },
-            {
-                "url": "assets/Main Characters/Ninja Frog/Fall (32x32).png",
-                "type": "image",
-                "key": "Fall (32x32)"
-            },
-            {
-                "url": "assets/Background/Gray.png",
-                "type": "image",
-                "key": "Gray"
-            },
-            {
-                "url": "assets/Background/Green.png",
-                "type": "image",
-                "key": "Green"
-            },
-            {
-                "url": "assets/Main Characters/Ninja Frog/Hit (32x32).png",
-                "frameConfig": {
-                    "frameWidth": 32,
-                    "frameHeight": 32,
-                    "startFrame": 0,
-                    "endFrame": -1,
-                    "spacing": 0,
-                    "margin": 0
-                },
-                "type": "spritesheet",
-                "key": "Hit (32x32)"
-            },
-            {
-                "url": "assets/Traps/Spikes/Idle.png",
-                "type": "image",
-                "key": "Idle"
-            },
-            {
-                "url": "assets/Main Characters/Ninja Frog/Idle (32x32).png",
-                "frameConfig": {
-                    "frameWidth": 32,
-                    "frameHeight": 32,
-                    "startFrame": 0,
-                    "endFrame": -1,
-                    "spacing": 0,
-                    "margin": 0
-                },
-                "type": "spritesheet",
-                "key": "Idle (32x32)"
-            },
-            {
-                "url": [
-                    "assets/sounds/jump.wav"
-                ],
-                "type": "audio",
-                "key": "jump"
-            },
-            {
-                "url": "assets/Main Characters/Ninja Frog/Jump (32x32).png",
-                "type": "image",
-                "key": "Jump (32x32)"
-            },
-            {
-                "url": "assets/level1.json",
-                "type": "tilemapTiledJSON",
-                "key": "level1"
-            },
-            {
-                "url": "assets/Background/Pink.png",
-                "type": "image",
-                "key": "Pink"
-            },
-            {
-                "url": "assets/Background/Purple.png",
-                "type": "image",
-                "key": "Purple"
-            },
-            {
-                "url": "assets/Main Characters/Ninja Frog/Run (32x32).png",
-                "frameConfig": {
-                    "frameWidth": 32,
-                    "frameHeight": 32,
-                    "startFrame": 0,
-                    "endFrame": -1,
-                    "spacing": 0,
-                    "margin": 0
-                },
-                "type": "spritesheet",
-                "key": "Run (32x32)"
-            },
-            {
-                "url": "assets/Items/Checkpoints/Start/Start (Idle).png",
-                "type": "image",
-                "key": "Start (Idle)"
-            },
-            {
-                "url": "assets/Items/Fruits/Strawberry.png",
-                "frameConfig": {
-                    "frameWidth": 32,
-                    "frameHeight": 32,
-                    "startFrame": 0,
-                    "endFrame": -1,
-                    "spacing": 0,
-                    "margin": 0
-                },
-                "type": "spritesheet",
-                "key": "Strawberry"
-            },
-            {
-                "url": "assets/Terrain/Terrain (16x16).png",
-                "type": "image",
-                "key": "Terrain (16x16)"
-            },
-            {
-                "url": "assets/Main Characters/Ninja Frog/Wall Jump (32x32).png",
-                "frameConfig": {
-                    "frameWidth": 32,
-                    "frameHeight": 32,
-                    "startFrame": 0,
-                    "endFrame": -1,
-                    "spacing": 0,
-                    "margin": 0
-                },
-                "type": "spritesheet",
-                "key": "Wall Jump (32x32)"
-            },
-            {
-                "url": "assets/Background/Yellow.png",
-                "type": "image",
-                "key": "Yellow"
-            }
-        ]
-    },
-    "meta": {
-        "app": "Phaser Editor 2D - Asset Pack Editor",
-        "contentType": "phasereditor2d.pack.core.AssetContentType",
-        "url": "https://phasereditor2d.com",
-        "version": 2,
-        "showAllFilesInBlocks": false,
-        "visible": true
-    }
+  "section1": {
+    "files": [
+      {
+        "url": "assets/animations.json",
+        "type": "animation",
+        "key": "animations"
+      },
+      {
+        "url": "assets/Main Characters/Appearing (96x96).png",
+        "frameConfig": {
+          "frameWidth": 96,
+          "frameHeight": 96,
+          "startFrame": 0,
+          "endFrame": -1,
+          "spacing": 0,
+          "margin": 0
+        },
+        "type": "spritesheet",
+        "key": "Appearing (96x96)"
+      },
+      {
+        "url": [
+          "https://lqy3lriiybxcejon.public.blob.vercel-storage.com/434eea15-b4a4-4bbe-8e1c-2a6dee96516e/music1-M5h8TBINOCDEKMDOPU2hh6wpY3p5J9.mp3"
+        ],
+        "type": "audio",
+        "key": "backgroundMusic"
+      },
+      {
+        "url": "assets/Items/Fruits/Bananas.png",
+        "frameConfig": {
+          "frameWidth": 32,
+          "frameHeight": 32,
+          "startFrame": 0,
+          "endFrame": -1,
+          "spacing": 0,
+          "margin": 0
+        },
+        "type": "spritesheet",
+        "key": "Bananas"
+      },
+      {
+        "url": "assets/Background/Blue.png",
+        "type": "image",
+        "key": "Blue"
+      },
+      {
+        "url": "assets/Background/Brown.png",
+        "type": "image",
+        "key": "Brown"
+      },
+      {
+        "url": "assets/Items/Checkpoints/Checkpoint/Checkpoint (Flag Idle)(64x64).png",
+        "frameConfig": {
+          "frameWidth": 64,
+          "frameHeight": 64,
+          "startFrame": 0,
+          "endFrame": -1,
+          "spacing": 0,
+          "margin": 0
+        },
+        "type": "spritesheet",
+        "key": "Checkpoint (Flag Idle)(64x64)"
+      },
+      {
+        "url": "assets/Items/Checkpoints/Checkpoint/Checkpoint (Flag Out) (64x64).png",
+        "frameConfig": {
+          "frameWidth": 64,
+          "frameHeight": 64,
+          "startFrame": 0,
+          "endFrame": -1,
+          "spacing": 0,
+          "margin": 0
+        },
+        "type": "spritesheet",
+        "key": "Checkpoint (Flag Out) (64x64)"
+      },
+      {
+        "url": [
+          "https://lqy3lriiybxcejon.public.blob.vercel-storage.com/434eea15-b4a4-4bbe-8e1c-2a6dee96516e/coin-61xQQFkLuUimzwNsIglWvejczG3tdk.wav"
+        ],
+        "type": "audio",
+        "key": "coin"
+      },
+      {
+        "url": "assets/Items/Fruits/Collected.png",
+        "frameConfig": {
+          "frameWidth": 32,
+          "frameHeight": 32,
+          "startFrame": 0,
+          "endFrame": -1,
+          "spacing": 0,
+          "margin": 0
+        },
+        "type": "spritesheet",
+        "key": "Collected"
+      },
+      {
+        "url": "assets/Main Characters/Desappearing (96x96).png",
+        "frameConfig": {
+          "frameWidth": 96,
+          "frameHeight": 96,
+          "startFrame": 0,
+          "endFrame": -1,
+          "spacing": 0,
+          "margin": 0
+        },
+        "type": "spritesheet",
+        "key": "Desappearing (96x96)"
+      },
+      {
+        "url": "assets/Main Characters/Ninja Frog/Double Jump (32x32).png",
+        "frameConfig": {
+          "frameWidth": 32,
+          "frameHeight": 32,
+          "startFrame": 0,
+          "endFrame": -1,
+          "spacing": 0,
+          "margin": 0
+        },
+        "type": "spritesheet",
+        "key": "Double Jump (32x32)"
+      },
+      {
+        "url": "assets/Main Characters/Ninja Frog/Fall (32x32).png",
+        "type": "image",
+        "key": "Fall (32x32)"
+      },
+      {
+        "url": "assets/Background/Gray.png",
+        "type": "image",
+        "key": "Gray"
+      },
+      {
+        "url": "assets/Background/Green.png",
+        "type": "image",
+        "key": "Green"
+      },
+      {
+        "url": "assets/Main Characters/Ninja Frog/Hit (32x32).png",
+        "frameConfig": {
+          "frameWidth": 32,
+          "frameHeight": 32,
+          "startFrame": 0,
+          "endFrame": -1,
+          "spacing": 0,
+          "margin": 0
+        },
+        "type": "spritesheet",
+        "key": "Hit (32x32)"
+      },
+      {
+        "url": [
+          "https://lqy3lriiybxcejon.public.blob.vercel-storage.com/434eea15-b4a4-4bbe-8e1c-2a6dee96516e/hurt-n6aX9sD1nFmu4H73JAFxpX2VnmqvYL.wav"
+        ],
+        "type": "audio",
+        "key": "hurt"
+      },
+      {
+        "url": "assets/Traps/Spikes/Idle.png",
+        "type": "image",
+        "key": "Idle"
+      },
+      {
+        "url": "assets/Main Characters/Ninja Frog/Idle (32x32).png",
+        "frameConfig": {
+          "frameWidth": 32,
+          "frameHeight": 32,
+          "startFrame": 0,
+          "endFrame": -1,
+          "spacing": 0,
+          "margin": 0
+        },
+        "type": "spritesheet",
+        "key": "Idle (32x32)"
+      },
+      {
+        "url": [
+          "https://lqy3lriiybxcejon.public.blob.vercel-storage.com/434eea15-b4a4-4bbe-8e1c-2a6dee96516e/jump-ClB3cXxe00FuHSj3iVggGO5MU5wgVY.wav"
+        ],
+        "type": "audio",
+        "key": "jump"
+      },
+      {
+        "url": "assets/Main Characters/Ninja Frog/Jump (32x32).png",
+        "type": "image",
+        "key": "Jump (32x32)"
+      },
+      {
+        "url": "assets/level1.json",
+        "type": "tilemapTiledJSON",
+        "key": "level1"
+      },
+      {
+        "url": "assets/Background/Pink.png",
+        "type": "image",
+        "key": "Pink"
+      },
+      {
+        "url": "assets/Other/Pixel Heart Sprite Sheet 16x16.png",
+        "frameConfig": {
+          "frameWidth": 16,
+          "frameHeight": 16,
+          "startFrame": 0,
+          "endFrame": 2,
+          "spacing": 0,
+          "margin": 0
+        },
+        "type": "spritesheet",
+        "key": "Pixel Heart Sprite Sheet 16x16"
+      },
+      {
+        "url": "assets/Background/Purple.png",
+        "type": "image",
+        "key": "Purple"
+      },
+      {
+        "url": "assets/Main Characters/Ninja Frog/Run (32x32).png",
+        "frameConfig": {
+          "frameWidth": 32,
+          "frameHeight": 32,
+          "startFrame": 0,
+          "endFrame": -1,
+          "spacing": 0,
+          "margin": 0
+        },
+        "type": "spritesheet",
+        "key": "Run (32x32)"
+      },
+      {
+        "url": "assets/Items/Checkpoints/Start/Start (Idle).png",
+        "type": "image",
+        "key": "Start (Idle)"
+      },
+      {
+        "url": "assets/Items/Fruits/Strawberry.png",
+        "frameConfig": {
+          "frameWidth": 32,
+          "frameHeight": 32,
+          "startFrame": 0,
+          "endFrame": -1,
+          "spacing": 0,
+          "margin": 0
+        },
+        "type": "spritesheet",
+        "key": "Strawberry"
+      },
+      {
+        "url": "assets/Terrain/Terrain (16x16).png",
+        "type": "image",
+        "key": "Terrain (16x16)"
+      },
+      {
+        "url": "assets/Main Characters/Ninja Frog/Wall Jump (32x32).png",
+        "frameConfig": {
+          "frameWidth": 32,
+          "frameHeight": 32,
+          "startFrame": 0,
+          "endFrame": -1,
+          "spacing": 0,
+          "margin": 0
+        },
+        "type": "spritesheet",
+        "key": "Wall Jump (32x32)"
+      },
+      {
+        "url": "assets/Background/Yellow.png",
+        "type": "image",
+        "key": "Yellow"
+      }
+    ]
+  },
+  "meta": {
+    "app": "Phaser Editor 2D - Asset Pack Editor",
+    "contentType": "phasereditor2d.pack.core.AssetContentType",
+    "url": "https://phasereditor2d.com",
+    "version": 2,
+    "showAllFilesInBlocks": false,
+    "visible": true
+  }
 }
