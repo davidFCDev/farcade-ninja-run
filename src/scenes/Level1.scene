@@ -1,0 +1,645 @@
+{
+    "id": "94e48683-cdca-4f62-8df4-a3ec049e71ef",
+    "sceneType": "SCENE",
+    "settings": {
+        "snapEnabled": true,
+        "preloadPackFiles": [],
+        "createMethodName": "editorCreate",
+        "sceneKey": "Level1",
+        "borderWidth": 3200,
+        "borderHeight": 320
+    },
+    "displayList": [
+        {
+            "type": "TilemapLayer",
+            "id": "f82453c3-4a32-48be-8d0f-42ad17a48dbd",
+            "label": "fondo_1",
+            "y": -16,
+            "tilemapId": "64d093b1-b53b-4397-92b3-2ded11f4161f",
+            "layerName": "Fondo",
+            "tilesets": [
+                "Idle",
+                "Yellow",
+                "Yellow",
+                "Terrain (16x16)"
+            ]
+        },
+        {
+            "type": "TilemapLayer",
+            "id": "c93df96d-f80f-4347-bda6-fc76c44606e0",
+            "label": "superficies_1",
+            "tilemapId": "f8fac7ba-b617-415d-ae59-b23238fad119",
+            "layerName": "Superficies",
+            "tilesets": [
+                "Idle",
+                "Yellow",
+                "Yellow",
+                "Terrain (16x16)"
+            ]
+        },
+        {
+            "type": "Sprite",
+            "id": "2779a36b-6c08-4dc2-a2e3-f3860f12e7d3",
+            "label": "sprite_1",
+            "texture": {
+                "key": "Run (32x32)",
+                "frame": 0
+            },
+            "x": 192,
+            "y": 224,
+            "animationPlayMethod": 1,
+            "animationKey": "player_run",
+            "animationPreview": true
+        },
+        {
+            "type": "Sprite",
+            "id": "313f12d3-81c1-409e-86c1-b4752b2786e3",
+            "label": "sprite_2",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 400,
+            "y": 224,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "62737786-9b08-4668-a424-4377f2ceaae0",
+            "label": "sprite",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 368,
+            "y": 224,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "fae5cb99-6809-4809-8625-f68c24901a95",
+            "label": "sprite_4",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 576,
+            "y": 224,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "f7cc22ab-a7c1-41fc-b306-df718b62df25",
+            "label": "sprite_5",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 608,
+            "y": 224,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "5836c79e-b647-4d9c-ac8c-214d29140074",
+            "label": "sprite_6",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 640,
+            "y": 224,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "3e5042e6-52ee-4cd7-b63e-2f3d0ff5fbae",
+            "label": "sprite_7",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 960,
+            "y": 64,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "4a964213-0a58-4614-87a9-24a6dceddd58",
+            "label": "sprite_8",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 1008,
+            "y": 64,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "75ae4eca-92ca-4211-9c38-962a4ea243ca",
+            "label": "sprite_9",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 1216,
+            "y": 64,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "ec8a967a-e7df-49c2-bcbd-ffd3b902f8ff",
+            "label": "sprite_10",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 1264,
+            "y": 64,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "07299a70-9f6d-468c-bd21-a993849cd114",
+            "label": "sprite_13",
+            "texture": {
+                "key": "Strawberry",
+                "frame": 0
+            },
+            "x": 720,
+            "y": 160,
+            "animationPlayMethod": 1,
+            "animationKey": "strawberry"
+        },
+        {
+            "type": "Sprite",
+            "id": "dd5d691d-9e9c-4b7b-8414-81a92e318331",
+            "label": "sprite_14",
+            "texture": {
+                "key": "Strawberry",
+                "frame": 0
+            },
+            "x": 896,
+            "y": 128,
+            "animationPlayMethod": 1,
+            "animationKey": "strawberry"
+        },
+        {
+            "type": "Sprite",
+            "id": "c8f9e301-20c4-4c5b-8e15-7072b97ba20b",
+            "label": "sprite_15",
+            "texture": {
+                "key": "Strawberry",
+                "frame": 0
+            },
+            "x": 1056,
+            "y": 128,
+            "animationPlayMethod": 1,
+            "animationKey": "strawberry"
+        },
+        {
+            "type": "Sprite",
+            "id": "875fe8cd-516f-4707-8a24-0b826bcc0a1b",
+            "label": "sprite_16",
+            "texture": {
+                "key": "Strawberry",
+                "frame": 0
+            },
+            "x": 1168,
+            "y": 128,
+            "animationPlayMethod": 1,
+            "animationKey": "strawberry"
+        },
+        {
+            "type": "Sprite",
+            "id": "1d59a1c9-c6ac-4f7c-beb2-68770f665c44",
+            "label": "sprite_17",
+            "texture": {
+                "key": "Strawberry",
+                "frame": 0
+            },
+            "x": 1296,
+            "y": 128,
+            "animationPlayMethod": 1,
+            "animationKey": "strawberry"
+        },
+        {
+            "type": "Sprite",
+            "id": "8dbe07d3-7203-4a7f-b240-bd1e69b7ce6e",
+            "label": "sprite_18",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 1360,
+            "y": 192,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "777715df-9139-46d5-b571-c0b121b2a6f0",
+            "label": "sprite_19",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 1328,
+            "y": 192,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "bba0f6f1-aab9-4603-916f-b96ddddae0b0",
+            "label": "sprite_20",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 1520,
+            "y": 224,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "ec4f60f8-ae12-4434-bfbc-6abb9b2d089f",
+            "label": "sprite_21",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 1488,
+            "y": 224,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "14da74ea-beb1-480a-8077-df68e9fa7b16",
+            "label": "sprite_22",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 1744,
+            "y": 96,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "368fd23f-18ab-47ff-8341-d210690ddba1",
+            "label": "sprite_23",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 1968,
+            "y": 96,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "a456c57f-0963-45d6-911b-90459efa12ec",
+            "label": "sprite_24",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 2000,
+            "y": 96,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "0ea909a6-a496-4603-8198-fef84b3e8d62",
+            "label": "sprite_25",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 1696,
+            "y": 96,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "fa1aecc1-7889-4bfa-8547-f49147d58bc5",
+            "label": "sprite_26",
+            "texture": {
+                "key": "Strawberry",
+                "frame": 0
+            },
+            "x": 1840,
+            "y": 160,
+            "animationPlayMethod": 1,
+            "animationKey": "strawberry"
+        },
+        {
+            "type": "Sprite",
+            "id": "9ac43800-ab97-4874-8a7e-264d575726b2",
+            "label": "sprite_28",
+            "texture": {
+                "key": "Strawberry",
+                "frame": 0
+            },
+            "x": 1632,
+            "y": 160,
+            "animationPlayMethod": 1,
+            "animationKey": "strawberry"
+        },
+        {
+            "type": "Sprite",
+            "id": "263d453a-73b7-404d-9dd7-a3e728f22860",
+            "label": "sprite_29",
+            "texture": {
+                "key": "Strawberry",
+                "frame": 0
+            },
+            "x": 1936,
+            "y": 160,
+            "animationPlayMethod": 1,
+            "animationKey": "strawberry"
+        },
+        {
+            "type": "Sprite",
+            "id": "a9982549-8002-4f3b-bd20-79480e1198df",
+            "label": "sprite_30",
+            "texture": {
+                "key": "Strawberry",
+                "frame": 0
+            },
+            "x": 2224,
+            "y": 160,
+            "animationPlayMethod": 1,
+            "animationKey": "strawberry"
+        },
+        {
+            "type": "Sprite",
+            "id": "8c8f6865-53ff-477a-98f7-2ac934491153",
+            "label": "sprite_31",
+            "texture": {
+                "key": "Strawberry",
+                "frame": 0
+            },
+            "x": 2336,
+            "y": 160,
+            "animationPlayMethod": 1,
+            "animationKey": "strawberry"
+        },
+        {
+            "type": "Sprite",
+            "id": "9b88b733-e5ac-4957-bdfb-5cbc1af4c9fe",
+            "label": "sprite_32",
+            "texture": {
+                "key": "Strawberry",
+                "frame": 0
+            },
+            "x": 2096,
+            "y": 160,
+            "animationPlayMethod": 1,
+            "animationKey": "strawberry"
+        },
+        {
+            "type": "Sprite",
+            "id": "c6cb8afb-6128-42ae-a767-e2f09e1f1b7f",
+            "label": "sprite_33",
+            "texture": {
+                "key": "Strawberry",
+                "frame": 0
+            },
+            "x": 2464,
+            "y": 160,
+            "animationPlayMethod": 1,
+            "animationKey": "strawberry"
+        },
+        {
+            "type": "Sprite",
+            "id": "456e732d-f87c-42c1-af7f-ae57f7daccaa",
+            "label": "sprite_34",
+            "texture": {
+                "key": "Strawberry",
+                "frame": 0
+            },
+            "x": 2576,
+            "y": 160,
+            "animationPlayMethod": 1,
+            "animationKey": "strawberry"
+        },
+        {
+            "type": "Sprite",
+            "id": "f777008c-7b86-4060-a38e-f0dce7ed053f",
+            "label": "sprite_35",
+            "texture": {
+                "key": "Strawberry",
+                "frame": 0
+            },
+            "x": 2688,
+            "y": 160,
+            "animationPlayMethod": 1,
+            "animationKey": "strawberry"
+        },
+        {
+            "type": "Sprite",
+            "id": "7ab229f9-8ed7-470f-83e8-583b8d4dbbd7",
+            "label": "sprite_36",
+            "texture": {
+                "key": "Strawberry",
+                "frame": 0
+            },
+            "x": 2848,
+            "y": 160,
+            "animationPlayMethod": 1,
+            "animationKey": "strawberry"
+        },
+        {
+            "type": "Sprite",
+            "id": "8ba2ceb7-35b8-4990-af63-0eea7e9169e1",
+            "label": "sprite_37",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 2256,
+            "y": 96,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "00ab6ca5-5676-4ad0-9530-84a7a60c89a3",
+            "label": "sprite_38",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 2304,
+            "y": 96,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "aec86fd8-7820-4f8f-bfad-6fd88ef68914",
+            "label": "sprite_39",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 2496,
+            "y": 96,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "edba3e0a-80b4-443f-b02b-dc39237c2ea9",
+            "label": "sprite_40",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 2544,
+            "y": 96,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "bbc56e0f-41cd-4c63-b299-36c67e103df9",
+            "label": "sprite_41",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 2736,
+            "y": 96,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "06638179-e806-46d9-875e-5ca361bff25a",
+            "label": "sprite_42",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 2784,
+            "y": 96,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "84a14798-9fe2-4a46-a6ab-540eb2daba9c",
+            "label": "sprite_43",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 3008,
+            "y": 224,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "44d632e6-33e2-4535-a25e-57c8cea2c6f1",
+            "label": "sprite_44",
+            "texture": {
+                "key": "Bananas",
+                "frame": 0
+            },
+            "x": 3040,
+            "y": 224,
+            "animationPlayMethod": 1,
+            "animationKey": "banana"
+        },
+        {
+            "type": "Sprite",
+            "id": "f13c54eb-59fd-49a1-9170-b055de8ba105",
+            "label": "sprite_45",
+            "texture": {
+                "key": "Checkpoint (Flag Out) (64x64)",
+                "frame": 0
+            },
+            "x": 3120,
+            "y": 208,
+            "animationPlayMethod": 1,
+            "animationKey": "noflag_end",
+            "animationPreview": true
+        }
+    ],
+    "plainObjects": [
+        {
+            "id": "64d093b1-b53b-4397-92b3-2ded11f4161f",
+            "type": "Tilemap",
+            "label": "level1",
+            "key": "level1",
+            "tilesets": [
+                {
+                    "name": "Idle",
+                    "imageKey": "Idle"
+                },
+                {
+                    "name": "Yellow",
+                    "imageKey": "Yellow"
+                },
+                {
+                    "name": "Yellow",
+                    "imageKey": "Yellow"
+                },
+                {
+                    "name": "Terrain (16x16)",
+                    "imageKey": "Terrain (16x16)"
+                }
+            ]
+        },
+        {
+            "id": "f8fac7ba-b617-415d-ae59-b23238fad119",
+            "type": "Tilemap",
+            "label": "level",
+            "key": "level1",
+            "tilesets": [
+                {
+                    "name": "Idle",
+                    "imageKey": "Idle"
+                },
+                {
+                    "name": "Yellow",
+                    "imageKey": "Yellow"
+                },
+                {
+                    "name": "Yellow",
+                    "imageKey": "Yellow"
+                },
+                {
+                    "name": "Terrain (16x16)",
+                    "imageKey": "Terrain (16x16)"
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Phaser Editor - Scene Editor",
+        "url": "https://phaser.io/editor",
+        "contentType": "phasereditor2d.core.scene.SceneContentType",
+        "version": 5
+    }
+}

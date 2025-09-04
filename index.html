@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GAME_NAME</title>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #1a1a1a;
+        overflow: hidden;
+      }
+
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      #game-container {
+        /* El juego ocupará el 100% del ancho del iframe con aspecto 1:1 */
+        width: 100vw;
+        height: 100vw;
+        max-width: 100vh;
+        max-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      canvas {
+        outline: none;
+        margin: 0;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game-container"></div>
+    <script type="module">
+      // Development only - build script replaces this entire block
+      if (import.meta.env.DEV) {
+        // Load dev styles
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "/.remix/main.css";
+        document.head.appendChild(link);
+
+        if (window === window.top) {
+          // Top-level window - show React dashboard (new implementation)
+          import("./.remix/index.tsx");
+        } else {
+          // Iframe - show game with SDK mock
+          import("/src/main.ts");
+        }
+      }
+    </script>
+  </body>
+</html>
