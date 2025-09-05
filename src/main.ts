@@ -1,6 +1,6 @@
 import { initializeSDKMock } from "../.remix/mocks/RemixSDKMock";
 import GameSettings from "./config/GameSettings";
-import "./scenes/Level1.js"; // Import Level1 scene
+import "./scenes/Level1.js"; // Importa y registra Level1 en globalThis
 import { PreloadScene } from "./scenes/PreloadScene";
 import { initializeDevelopment, initializeRemixSDK } from "./utils/RemixUtils";
 

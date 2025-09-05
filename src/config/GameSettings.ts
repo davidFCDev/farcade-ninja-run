@@ -8,7 +8,7 @@ export const GameSettings = {
 
   canvas: {
     width: 400,
-    height: 400,
+    height: 320,
   },
 };
 

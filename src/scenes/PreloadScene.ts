@@ -14,7 +14,8 @@ export class PreloadScene extends Phaser.Scene {
       y: height / 2,
       text: "Loading...",
       style: {
-        font: "20px monospace",
+        fontFamily: "Pixelify Sans",
+        fontSize: "20px",
         color: "#ffffff",
       },
     });

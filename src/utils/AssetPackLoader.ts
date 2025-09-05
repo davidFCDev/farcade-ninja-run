@@ -49,8 +49,8 @@ export class AssetPackLoader {
           scene.load.audio(file.key, audioUrl);
           break;
         case "animation":
-          // Las animaciones se cargarán después de que se carguen las texturas
-          console.log(`Animation asset registered: ${file.key}`);
+          // Cargar archivos de animaciones JSON (Phaser v3)
+          scene.load.animation(file.key, file.url);
           break;
         default:
           console.warn(`Unknown asset type: ${file.type}`);

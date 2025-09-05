@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GAME_NAME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
     <script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.min.js"></script>
     <style>
       html,
@@ -12,7 +18,13 @@
         padding: 0;
         width: 100%;
         height: 100%;
-        background-color: #1a1a1a;
+        background-color: #1a1a1a; /* Fallback */
+        /* Fondo a pantalla completa dentro del iframe */
+        background-image: url("https://lqy3lriiybxcejon.public.blob.vercel-storage.com/434eea15-b4a4-4bbe-8e1c-2a6dee96516e/fondo-7OphDkFmvR0b2S58cGfmnh1eh06CI9.png?BKsZ");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        image-rendering: pixelated;
         overflow: hidden;
       }
 
@@ -20,25 +32,28 @@
         display: flex;
         justify-content: center;
         align-items: center;
+        font-family: "Pixelify Sans", monospace;
       }
 
       #game-container {
-        /* El juego ocupará el 100% del ancho del iframe con aspecto 1:1 */
-        width: 100vw;
-        height: 100vw;
-        max-width: 100vh;
-        max-height: 100vh;
+        /* Contenedor cuadrado siempre centrado: usa el menor lado de la ventana */
+        width: 100vmin;
+        height: 100vmin;
         display: flex;
         justify-content: center;
         align-items: center;
+        /* Sin fondo aquí para no limitarlo al área del canvas */
       }
 
       canvas {
         outline: none;
+        display: block;
         margin: 0;
         width: 100% !important;
         height: 100% !important;
+        /* Asegura centrado del contenido si el navegador aplica object-fit */
         object-fit: contain;
+        object-position: center center;
       }
     </style>
   </head>
